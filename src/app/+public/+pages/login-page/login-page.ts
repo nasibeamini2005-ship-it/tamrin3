@@ -1,25 +1,36 @@
-import { Component ,inject} from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login-page',
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './login-page.html',
   styleUrl: './login-page.scss',
 })
 export class LoginPage {
   router = inject(Router);
-  loginForm:LoginForm={
-    username:'',
-    password:'',
-    keepMe:false
+  message: string = '';
+  loginForm: LoginForm = {
+    username: '',
+    password: '',
+    keepMe: false
   }
-  check(){
-
+  check() {
+    if (this.loginForm.username == 'admin' && this.loginForm.password == 'admin') {
+      sessionStorage.setItem('auth-token', 'xccscds');
+      if (this.loginForm.keepMe==true) {
+        localStorage.setItem('auth-token', 'xccscds');
+      }
+      this.router.navigateByUrl('private');
+    }
+    else{
+        this.message='نام کاربری یا کلمه عبور صحیح نمی باشد'
+    }
   }
 }
-interface LoginForm{
-  username:string;
-  password:string;
-  keepMe:boolean;
+interface LoginForm {
+  username: string;
+  password: string;
+  keepMe: boolean;
 }
