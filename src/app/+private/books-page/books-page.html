@@ -1,7 +1,9 @@
-<button class="primary">+</button>
+@if (state=='list') {
+<button (click)="add()" class="primary">+</button>
 <table>
     <thead>
         <tr>
+            <th>شناسه</th>
             <th>عنوان</th>
             <th>نویسنده</th>
             <th>ناشر</th>
@@ -10,46 +12,44 @@
         </tr>
     </thead>
     <tbody>
+        @for (item of data; track $index) {
         <tr>
-            <td>معماری کامپیوتر</td>
-            <td>هادی یوسفی</td>
-            <td>پوران پژوهش</td>
-            <td>۵۴۹,۰۰۰</td>
+            <td>{{item.id}}</td>
+            <td>{{item.title}}</td>
+            <td>{{item.writer}}</td>
+            <td> {{item.publisher}}</td>
+            <td>{{item.price}}</td>
             <td>
                 <button class="primary">ویرایش</button>
                 <button class="primary">حذف</button>
             </td>
         </tr>
-           <tr>
-            <td>زبان تخصصی کامپیوتر</td>
-            <td>بابک کاظم‌ارگی</td>
-            <td>مدرسان شریف</td>
-            <td>۴۱,۰۰۰</td>
-            <td>
-                <button class="primary">ویرایش</button>
-                <button class="primary">حذف</button>
-            </td>
-        </tr>
-           <tr>
-            <td>Python</td>
-            <td>حمیدرضا طالبی</td>
-            <td>دیباگران تهران</td>
-            <td>۲۲۰,۰۰۰</td>
-            <td>
-                <button class="primary">ویرایش</button>
-                <button class="primary">حذف</button>
-            </td>
-        </tr>
-         <tr>
-            <td>برنامه‌نویسی به زبان C</td>
-            <td> عین‌الله جعفرنژاد قمی</td>
-            <td>علوم رایانه </td>
-            <td>۶۵۰,۰۰۰</td>
-            <td>
-                <button class="primary">ویرایش</button>
-                <button class="primary">حذف</button>
-            </td>
-        </tr>
-    
+        }
+
     </tbody>
 </table>
+}
+@else() {
+    <form (ngSubmit)="save()">
+    <div>
+        <input [(ngModel)]="item.id" id="id" name="id" type="text" placeholder="شناسه">
+    </div>
+    <div>
+        <input [(ngModel)]="item.title" id="title" name="title" type="text" placeholder="عنوان">
+    </div>
+    <div>
+        <input [(ngModel)]="item.writer" id="writer" name="writer" type="text" placeholder="نویسنده">
+    </div>
+    <div>
+        <input [(ngModel)]="item.publisher" id="publisher" name="publisher" type="text" placeholder="ناشر">
+    </div>
+    <div>
+        <input [(ngModel)]="item.price" id="price" name="price" type="text" placeholder="قیمت">
+    </div>
+    <div>
+        <button  class="primary" type="submit">تایید</button>
+        <button (click)="cancle()" class="primary" type="button">انصراف</button>
+    </div>
+    
+</form>
+}

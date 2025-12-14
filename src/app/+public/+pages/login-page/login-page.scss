@@ -1,0 +1,66 @@
+.banner {
+    background-color: rgb(6, 53, 53);
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+
+.login {
+    width: 320px;
+    margin: 40px auto;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(6, 53, 53, 0.25);
+    padding: 20px;
+}
+
+
+.login form div {
+    margin-bottom: 15px;
+}
+
+.login label {
+    display: block;
+    margin-bottom: 5px;
+    color: rgb(6, 53, 53);
+    font-weight: 600;
+}
+
+.login input[type="text"],
+.login input[type="password"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid rgb(6, 53, 53);
+    border-radius: 4px;
+    outline: none;
+}
+
+.login input[type="checkbox"] {
+    margin-left: 5px;
+}
+
+.login button {
+    width: 100%;
+    padding: 10px;
+    background-color: rgb(6, 53, 53);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.login button:disabled {
+    background-color: rgba(6, 53, 53, 0.5);
+    cursor: not-allowed;
+}
+
+
+.login div:last-child {
+    text-align: center;
+    color: rgb(6, 53, 53);
+    font-weight: 600;
+}
